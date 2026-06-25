@@ -1,0 +1,16 @@
+# Compiled binaries / build output
+/bin/
+*.exe
+*.out
+/taxengine
+/taxsrv
+
+# Go workspace / test artifacts
+*.test
+*.prof
+coverage.out
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/

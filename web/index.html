@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Payroll Tax Engine</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">₹</span>
+      <div>
+        <h1>Payroll Tax Engine</h1>
+        <p class="brand-sub" id="brand-sub">Loading…</p>
+      </div>
+    </div>
+    <div class="employee" id="employee-chip"></div>
+  </header>
+
+  <main class="layout">
+    <section class="cards" aria-labelledby="position-heading">
+      <h2 id="position-heading" class="section-title">Tax position</h2>
+      <div class="card-grid" id="summary-cards"></div>
+    </section>
+
+    <div class="split">
+      <section class="panel" aria-labelledby="declare-heading">
+        <h2 id="declare-heading" class="section-title">Tax-saving declaration</h2>
+        <p class="muted">Government scheme — lowers taxable income.</p>
+        <form id="declare-form" class="declare-form">
+          <label class="field">
+            <span>Component</span>
+            <select id="component-select" required></select>
+          </label>
+          <label class="field">
+            <span>Annual amount</span>
+            <input id="amount-input" type="number" min="0" step="1000" placeholder="0" />
+          </label>
+          <button type="submit" class="btn">Apply &amp; recompute</button>
+        </form>
+        <p class="declare-status" id="declare-status" role="status"></p>
+
+        <h2 id="allowance-heading" class="section-title section-title--spaced">Company allowance</h2>
+        <p class="muted">Company perk paid as salary — exempt from tax up to a cap.</p>
+        <form id="allowance-form" class="declare-form">
+          <label class="field">
+            <span>Allowance</span>
+            <select id="allowance-select" required></select>
+          </label>
+          <label class="field">
+            <span>Monthly amount <em id="allowance-cap" class="cap-hint"></em></span>
+            <input id="allowance-input" type="number" min="0" step="500" placeholder="0" />
+          </label>
+          <button type="submit" class="btn btn--alt">Apply &amp; recompute</button>
+        </form>
+        <p class="declare-status" id="allowance-status" role="status"></p>
+
+        <div class="breakdown" id="deduction-breakdown"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="payslip-heading">
+        <div class="panel-head">
+          <h2 id="payslip-heading" class="section-title">Monthly pay slip</h2>
+          <select id="month-select" class="month-select" aria-label="Select month"></select>
+        </div>
+        <div id="payslip" class="payslip"></div>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="year-heading">
+      <div class="panel-head">
+        <h2 id="year-heading" class="section-title">Full year breakdown</h2>
+        <span class="fy-badge" id="fy-badge"></span>
+      </div>
+      <div class="table-scroll">
+        <table class="year-table" id="year-table">
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th class="num">Gross</th>
+              <th class="num">Deductions</th>
+              <th class="num">Tax (TDS)</th>
+              <th class="num">Net pay</th>
+            </tr>
+          </thead>
+          <tbody id="year-body"></tbody>
+          <tfoot id="year-foot"></tfoot>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span id="countries-note"></span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
